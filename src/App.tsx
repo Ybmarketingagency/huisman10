@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import ServiceTiles from './components/ServiceTiles';
 import NieuwbouwIntro from './components/NieuwbouwIntro';
 import AdditionalServices from './components/AdditionalServices';
 import Services from './components/services/Services';
@@ -76,6 +77,7 @@ function App() {
           <Route path="/" element={
             <>
               <Hero />
+              <ServiceTiles />
               <NieuwbouwIntro />
               <About />
               <Services />
