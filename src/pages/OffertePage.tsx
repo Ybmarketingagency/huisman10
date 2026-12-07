@@ -32,7 +32,7 @@ const SERVICES = [
   { value: 'behanger-inhuren', label: 'Behanger inhuren', img: 'https://imgur.com/WDPnN4C.jpg' },
   { value: 'schilder-inhuren', label: 'Schilder inhuren', img: 'https://imgur.com/USExe76.jpg' },
   { value: 'stukadoor-inhuren', label: 'Stucadoor inhuren', img: 'https://imgur.com/7ZXYxvt.jpg' },
-  { value: 'plafonds-egaliseren', label: 'Plafonds egaliseren en strak afwerken', img: 'https://imgur.com/F8WYK4c.jpg' },
+  { value: 'plafonds-egaliseren', label: 'Plafonds egaliseren en strak afwerken', img: 'https://imgur.com/wsXSvJl.jpg' },
   { value: 'microcement', label: 'Microcement', img: 'https://imgur.com/dfJHDcJ.jpg' },
 ];
 
