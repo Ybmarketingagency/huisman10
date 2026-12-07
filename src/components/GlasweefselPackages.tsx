@@ -18,7 +18,7 @@ const GlasweefselPackages = () => {
   const packages = [
     {
       title: "Glasweefsel Behanger Inhuren",
-      price: "€8,50",
+      price: "Op aanvraag",
       description: "Ideaal voor: nieuwbouw, renovatie, strakke wanden en snelle opleveringen. Dé beste keuze voor wie snel en betaalbaar glasweefsel wil laten aanbrengen.",
       features: [
         'Wanden professioneel schuren',
@@ -35,7 +35,7 @@ const GlasweefselPackages = () => {
     },
     {
       title: "Pakket Glasweefsel Compleet",
-      price: "€17,50",
+      price: "Op aanvraag",
       description: "Onze meest gekozen optie voor een volledig afgewerkt resultaat inclusief schilderwerk. Voordeel: uw wanden zijn direct klaar, strak geschilderd én volledig afgewerkt.",
       features: [
         'Wanden professioneel schuren',
@@ -55,7 +55,7 @@ const GlasweefselPackages = () => {
     },
     {
       title: "Pakket Glasweefsel Ultra",
-      price: "€20,50",
+      price: "Op aanvraag",
       description: "Voor wie maximale afwerking en kleurvariatie wenst. Perfect voor nieuwbouwwoningen. Ideaal voor: complete afwerking met meerdere kleuren en premium uitstraling.",
       features: [
         'Wanden professioneel schuren',
@@ -94,9 +94,7 @@ const GlasweefselPackages = () => {
                   <h3 className="text-2xl font-bold text-emerald-700 mb-2">{pkg.title}</h3>
                   <div>
                     <span className="text-3xl font-bold text-gray-800">{pkg.price}</span>
-                    <span className="text-lg text-gray-600">/m²</span>
                   </div>
-                  <p className="text-xs text-gray-600 mt-1">excl. BTW | vanaf 100m²</p>
                 </div>
 
                 <p className="text-sm text-gray-700 mb-4 text-center italic">
@@ -137,9 +135,7 @@ const GlasweefselPackages = () => {
                       <h3 className="text-2xl font-bold text-emerald-700 mb-2">{pkg.title}</h3>
                       <div>
                         <span className="text-3xl font-bold text-gray-800">{pkg.price}</span>
-                        <span className="text-lg text-gray-600">/m²</span>
                       </div>
-                      <p className="text-xs text-gray-600 mt-1">excl. BTW | vanaf 100m²</p>
                     </div>
 
                     <p className="text-sm text-gray-700 mb-4 text-center italic">

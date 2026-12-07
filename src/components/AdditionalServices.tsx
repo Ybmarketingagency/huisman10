@@ -11,9 +11,9 @@ const AdditionalServices = () => {
   const services = [
     {
       title: 'Glasweefsel Behang',
-      price: '€22,50',
-      unit: '/m²',
-      priceNote: 'plaatsen + sausen · excl. BTW',
+      price: 'Op aanvraag',
+      unit: '',
+      priceNote: null,
       description: 'Professionele Glasweefsel Wandafwerking',
       subtitle: null,
       features: [

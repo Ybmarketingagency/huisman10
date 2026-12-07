@@ -118,7 +118,7 @@ const RenovliesSpecialist = () => {
 
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-4 border-t border-gray-100">
               <div>
-                <p className="text-3xl font-bold text-emerald-700">€ 22,50 <span className="text-base font-normal text-gray-500">per m²</span></p>
+                <p className="text-3xl font-bold text-emerald-700">Prijs op aanvraag</p>
                 <p className="text-xs text-gray-400 mt-0.5">Plaatsen + sausen inclusief · Sigma verf inclusief</p>
               </div>
               <Link

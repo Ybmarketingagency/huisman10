@@ -98,7 +98,7 @@ const Services: React.FC<ServicesProps> = ({ services, onCheckboxChange }) => {
             checked={services.includes('behanger_inhuren')}
             className="mt-1 mr-2"
           />
-          <span>Behanger inhuren € 45 - 60 (excl. btw) per uur voor het plaatsen van eigen behang</span>
+          <span>Behanger inhuren voor het plaatsen van eigen behang</span>
         </label>
       </div>
     </div>

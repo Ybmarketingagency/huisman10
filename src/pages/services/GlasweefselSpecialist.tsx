@@ -9,7 +9,7 @@ const faqs = [
   },
   {
     q: 'Wat is inbegrepen in het Glasweefsel Allround Pakket?',
-    a: 'Het pakket omvat het volledig plaatsen van het glasweefselbehang én het afsausen in uw gewenste kleur — alles voor één vaste prijs van €22,50 per m². Wij werken uitsluitend met Sigma muurverf (schrobklasse 1). U kiest uit 1 basiskleur en 2 extra kleuren. Geen verborgen kosten, geen aanbetaling.'
+    a: 'Het pakket omvat het volledig plaatsen van het glasweefselbehang én het afsausen in uw gewenste kleur — alles voor één vaste prijs. Wij werken uitsluitend met Sigma muurverf (schrobklasse 1). U kiest uit 1 basiskleur en 2 extra kleuren. Geen verborgen kosten, geen aanbetaling.'
   },
   {
     q: 'Kan glasweefsel in elke kleur worden geschilderd?',
@@ -118,7 +118,7 @@ const GlasweefselSpecialist = () => {
 
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-4 border-t border-gray-100">
               <div>
-                <p className="text-3xl font-bold text-emerald-700">€ 22,50 <span className="text-base font-normal text-gray-500">per m²</span></p>
+                <p className="text-3xl font-bold text-emerald-700">Prijs op aanvraag</p>
                 <p className="text-xs text-gray-400 mt-0.5">Plaatsen + sausen inclusief · Sigma verf inclusief</p>
               </div>
               <Link

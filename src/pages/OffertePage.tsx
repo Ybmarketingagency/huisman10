@@ -116,11 +116,6 @@ const OffertePage = () => {
   const updateRoom = (id: number, field: keyof AreaCalculation, value: string) =>
     setFormData(prev => ({ ...prev, areaCalculations: prev.areaCalculations.map(c => c.id === id ? { ...c, [field]: value } : c) }));
 
-  const estimate = () => formData.areaCalculations.reduce((sum, c) => {
-    const area = parseFloat(c.area) || 0;
-    return sum + (['renovlies-allround', 'glasweefsel-allround'].includes(c.service) ? area * 22.5 : 0);
-  }, 0);
-
   const step1Valid = formData.extraServices.length > 0;
   const step2Valid = formData.name && formData.email && formData.phone && formData.street && formData.houseNumber && formData.postcode && formData.city;
 
@@ -146,8 +141,8 @@ const OffertePage = () => {
 
     try {
       await sendLead('offerte', formData.email, msg);
-      if ((window as any).fbq) (window as any).fbq('track', 'Lead', { content_name: 'Offerte Aanvraag', value: estimate() || 1, currency: 'EUR' });
-      if ((window as any).gtag) (window as any).gtag('event', 'conversion', { send_to: 'AW-17738015375/f_jzCIH57OgZELzMjIQ-', value: estimate() || 1, currency: 'EUR' });
+      if ((window as any).fbq) (window as any).fbq('track', 'Lead', { content_name: 'Offerte Aanvraag', value: 1, currency: 'EUR' });
+      if ((window as any).gtag) (window as any).gtag('event', 'conversion', { send_to: 'AW-17738015375/f_jzCIH57OgZELzMjIQ-', value: 1, currency: 'EUR' });
       setSubmitted(true);
       scrollTop();
     } catch {

@@ -25,8 +25,7 @@ const Services = () => {
       title: "Glasweefsel Behang",
       description: "Op zoek naar een elegante wandafwerking met een unieke structuur? Glasweefsel behang is uw ideale keuze.",
       imageSrc: "https://imgur.com/yiRcg6Y.jpg",
-      link: "/diensten/glasweefsel",
-      price: "€22,50/m²"
+      link: "/diensten/glasweefsel"
     },
     {
       title: "Behangploeg",
