@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { sendLead } from '../lib/sendLead';
-import { Plus, Trash2, Layers, Grid2X2, Paintbrush, Scissors, Wind, Hammer, ChevronRight, ChevronLeft, Check, Phone } from 'lucide-react';
+import { Plus, Trash2, ChevronRight, ChevronLeft, Check, Phone, Clock, FileText, ShieldCheck } from 'lucide-react';
 
 interface AreaCalculation {
   id: number;
@@ -24,33 +24,19 @@ interface FormData {
   comments: string;
 }
 
-const packageNames: Record<string, string> = {
-  'renovlies-allround': 'Renovlies Allround Pakket (€22,50/m²)',
-  'glasweefsel-allround': 'Glasweefsel Allround Pakket (€22,50/m²)',
-};
-
-const serviceNames: Record<string, string> = {
-  'muren-schilderen': 'Muren/plafond schilderen',
-  'behanger-inhuren': 'Muren/plafond behangen',
-  'airless-spuiten': 'Airless spuiten',
-  'stukadoor-inhuren': 'Stukadoor inhuren',
-  'plafond-spuiten': 'Plafond spuiten',
-  'plafond-egaliseren': 'Plafond egaliseren',
-};
-
-const MAIN_TILES = [
-  { icon: Layers, label: 'Renovlies Allround Pakket', sub: '€22,50/m² · plaatsen + sausen', value: 'renovlies-allround', img: 'https://imgur.com/130MQxa.jpg' },
-  { icon: Grid2X2, label: 'Glasweefsel Allround Pakket', sub: '€22,50/m² · plaatsen + sausen', value: 'glasweefsel-allround', img: 'https://imgur.com/m7wjcxN.jpg' },
-  { icon: Paintbrush, label: 'Muren/plafond laten schilderen', sub: 'Op aanvraag', value: 'muren-schilderen', img: 'https://imgur.com/USExe76.jpg' },
-  { icon: Scissors, label: 'Muren/plafond laten behangen', sub: 'Op aanvraag', value: 'behanger-inhuren', img: 'https://imgur.com/WDPnN4C.jpg' },
+/* De diensten van Huisman Wandafwerking, als fototegels */
+const SERVICES = [
+  { value: 'renovlies-nieuwbouw', label: 'Renovlies aanbrengen en dekkend verven (nieuwbouw)', img: 'https://imgur.com/130MQxa.jpg' },
+  { value: 'glasweefsel-nieuwbouw', label: 'Glasweefsel aanbrengen en dekkend verven (nieuwbouw)', img: 'https://imgur.com/m7wjcxN.jpg' },
+  { value: 'zolderkappen-spuiten', label: 'Zolderkappen spuiten (strak en naadloos afgewerkt)', img: '/images/zolderkap-spuiten.webp' },
+  { value: 'behanger-inhuren', label: 'Behanger inhuren', img: 'https://imgur.com/WDPnN4C.jpg' },
+  { value: 'schilder-inhuren', label: 'Schilder inhuren', img: 'https://imgur.com/USExe76.jpg' },
+  { value: 'stukadoor-inhuren', label: 'Stucadoor inhuren', img: 'https://imgur.com/7ZXYxvt.jpg' },
+  { value: 'plafonds-egaliseren', label: 'Plafonds egaliseren en strak afwerken', img: 'https://imgur.com/F8WYK4c.jpg' },
+  { value: 'microcement', label: 'Microcement', img: 'https://imgur.com/dfJHDcJ.jpg' },
 ];
 
-const EXTRA_SERVICES = [
-  { value: 'airless-spuiten', label: 'Airless spuiten', icon: Wind },
-  { value: 'stukadoor-inhuren', label: 'Stukadoor inhuren', icon: Hammer },
-  { value: 'plafond-spuiten', label: 'Plafond spuiten', icon: Paintbrush },
-  { value: 'plafond-egaliseren', label: 'Plafond egaliseren', icon: Layers },
-];
+const allNames: Record<string, string> = Object.fromEntries(SERVICES.map(s => [s.value, s.label]));
 
 const STEPS = ['Dienst', 'Gegevens', 'Project', 'Versturen'];
 
@@ -120,7 +106,7 @@ const OffertePage = () => {
   const addRoom = () => {
     setFormData(prev => ({
       ...prev,
-      areaCalculations: [...prev.areaCalculations, { id: nextId, service: prev.extraServices.find(s => ['renovlies-allround','glasweefsel-allround'].includes(s)) || '', roomName: '', area: '' }],
+      areaCalculations: [...prev.areaCalculations, { id: nextId, service: prev.extraServices[0] || '', roomName: '', area: '' }],
     }));
     setNextId(p => p + 1);
   };
@@ -151,9 +137,9 @@ const OffertePage = () => {
   const handleSubmit = async () => {
     setSubmitting(true);
     const imageUrl = formData.floorPlan ? await uploadToImgur(formData.floorPlan) : null;
-    const servicesText = formData.extraServices.map(s => serviceNames[s] || s).join(', ') || 'Geen';
+    const servicesText = formData.extraServices.map(s => allNames[s] || s).join(', ') || 'Geen';
     const areasText = formData.areaCalculations.length
-      ? formData.areaCalculations.map((c, i) => `${i + 1}. ${c.roomName || 'Ruimte'} - ${c.area} m² (${packageNames[c.service] || serviceNames[c.service] || c.service})`).join('\n')
+      ? formData.areaCalculations.map((c, i) => `${i + 1}. ${c.roomName || 'Ruimte'} - ${c.area} m² (${allNames[c.service] || c.service})`).join('\n')
       : 'Niet opgegeven';
 
     const msg = `Nieuwe offerte aanvraag\n\nGEKOZEN DIENSTEN:\n${servicesText}\n\nCONTACT:\nNaam: ${formData.name}\nE-mail: ${formData.email}\nTelefoon: ${formData.phone}\nAdres: ${formData.street} ${formData.houseNumber}, ${formData.postcode} ${formData.city}\n\nOPPERVLAKTE:\n${areasText}\n\nFOTO:\n${imageUrl || 'Geen'}\n\nOPMERKINGEN:\n${formData.comments || 'Geen'}`;
@@ -171,8 +157,27 @@ const OffertePage = () => {
   };
 
   const selectedLabel = formData.extraServices
-    .map(s => packageNames[s] || serviceNames[s] || s)
+    .map(s => allNames[s] || s)
     .join(', ');
+
+  // Eén tegelstijl voor alles: foto, donker verloop, naam onderin
+  const Tile = ({ value, label, img }: { value: string; label: string; img: string }) => {
+    const isActive = formData.extraServices.includes(value);
+    return (
+      <button type="button" onClick={() => toggleTile(value)} aria-pressed={isActive}
+        className={`relative flex flex-col justify-end overflow-hidden rounded-2xl aspect-square shadow-md transition-all duration-200 hover:scale-105 ${isActive ? 'ring-4 ring-emerald-500 ring-offset-2' : ''}`}>
+        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url('${img}')` }} />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent" />
+        <div className={`absolute top-2 right-2 w-6 h-6 rounded-full flex items-center justify-center z-10 border-2 ${isActive ? 'bg-emerald-500 border-emerald-500' : 'border-white/80'}`}>
+          {isActive && <Check className="w-3.5 h-3.5 text-white" strokeWidth={3} />}
+        </div>
+        <div className="relative z-10 px-2.5 pb-2.5 text-center">
+          <span className="block text-white text-xs leading-tight font-semibold drop-shadow">{label}</span>
+          <span className="block text-emerald-300 text-[11px] font-medium leading-tight mt-1 drop-shadow">Op aanvraag</span>
+        </div>
+      </button>
+    );
+  };
 
   // ── Success screen ──────────────────────────────────────────────
   if (submitted) {
@@ -200,8 +205,16 @@ const OffertePage = () => {
 
           {/* Header */}
           <div className="text-center mb-6">
-            <h1 className="text-3xl md:text-4xl font-bold text-emerald-700 mb-1">Offerte aanvragen</h1>
-            <p className="text-gray-500 text-sm">Gratis · Vrijblijvend · Binnen 24 uur reactie</p>
+            <h1 className="text-3xl md:text-4xl font-bold text-emerald-700 mb-2">Offerte aanvragen</h1>
+            <p className="text-gray-600 text-sm max-w-lg mx-auto mb-4">
+              In vier korte stappen weten wij precies wat u nodig heeft. U zit nergens aan vast
+              en betaalt niets vooraf.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-gray-500">
+              <span className="inline-flex items-center gap-1.5"><Clock className="w-4 h-4 text-emerald-600" /> Binnen 24 uur reactie</span>
+              <span className="inline-flex items-center gap-1.5"><FileText className="w-4 h-4 text-emerald-600" /> Prijs op maat, op aanvraag</span>
+              <span className="inline-flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-emerald-600" /> Gratis en vrijblijvend</span>
+            </div>
           </div>
 
           {/* Progress bar */}
@@ -230,57 +243,41 @@ const OffertePage = () => {
           {step === 1 && (
             <div>
               <h2 className="text-lg font-bold text-gray-800 mb-1">Wat kan Huisman voor u doen?</h2>
-              <p className="text-sm text-gray-500 mb-5">Kies een of meerdere opties — u kunt altijd combineren.</p>
+              <p className="text-sm text-gray-500 mb-6">
+                Kies alles wat van toepassing is, u kunt gerust combineren. Alle prijzen zijn op aanvraag,
+                want die hangen af van de oppervlakte en de staat van de wanden.
+              </p>
 
-              {/* Main 4 tiles */}
-              <div className="grid grid-cols-2 gap-3 mb-4">
-                {MAIN_TILES.map(({ icon: Icon, label, sub, value, img }) => {
-                  const isActive = formData.extraServices.includes(value);
-                  return (
-                    <button key={value} type="button" onClick={() => toggleTile(value)}
-                      className={`relative overflow-hidden rounded-2xl text-left transition-all duration-200 hover:scale-[1.02] shadow-md ${isActive ? 'ring-4 ring-emerald-500 ring-offset-2' : ''}`}>
-                      <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url('${img}')` }} />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-black/20" />
-                      {isActive && (
-                        <div className="absolute top-2 right-2 w-6 h-6 bg-emerald-500 rounded-full flex items-center justify-center z-10">
-                          <Check className="w-4 h-4 text-white" strokeWidth={3} />
-                        </div>
-                      )}
-                      <div className="relative z-10 p-4 pt-10 md:pt-14">
-                        <div className="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center mb-2">
-                          <Icon className="w-4 h-4 text-white" />
-                        </div>
-                        <p className="text-white font-bold text-sm md:text-base leading-tight">{label}</p>
-                        <p className="text-emerald-300 text-xs mt-1">{sub}</p>
-                      </div>
-                    </button>
-                  );
-                })}
+              {/* Alle diensten */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-7">
+                {SERVICES.map(({ value, label, img }) => (
+                  <Tile key={value} value={value} label={label} img={img} />
+                ))}
               </div>
 
-              {/* Extra services compact */}
-              <div className="mb-6">
-                <p className="text-xs uppercase tracking-widest text-gray-400 font-semibold mb-2">Overige diensten</p>
-                <div className="flex flex-wrap gap-2">
-                  {EXTRA_SERVICES.map(({ value, label, icon: Icon }) => {
-                    const active = formData.extraServices.includes(value);
-                    return (
-                      <button key={value} type="button" onClick={() => toggleExtra(value)}
-                        className={`flex items-center gap-2 px-4 py-2 rounded-full border-2 text-sm font-medium transition-all ${active ? 'border-emerald-600 bg-emerald-50 text-emerald-700' : 'border-gray-200 text-gray-600 hover:border-emerald-400'}`}>
-                        <Icon className="w-4 h-4" />
-                        {label}
-                        {active && <Check className="w-3 h-3" strokeWidth={3} />}
+              {/* Overzicht van de keuze */}
+              {step1Valid && (
+                <div className="bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-3 mb-5">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-emerald-700 mb-2">
+                    Uw keuze ({formData.extraServices.length})
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {formData.extraServices.map(s => (
+                      <button key={s} type="button" onClick={() => toggleExtra(s)}
+                        className="inline-flex items-center gap-1.5 bg-white border border-emerald-200 text-emerald-800 text-xs font-medium px-2.5 py-1 rounded-full hover:border-emerald-400">
+                        {allNames[s] || s}
+                        <span className="text-emerald-400">×</span>
                       </button>
-                    );
-                  })}
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
               <button onClick={() => goTo(2)} disabled={!step1Valid}
                 className="w-full flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-600 disabled:bg-gray-200 disabled:text-gray-400 text-white font-bold py-4 px-8 rounded-xl transition-colors text-base">
                 Doorgaan <ChevronRight className="w-5 h-5" />
               </button>
-              {!step1Valid && <p className="text-center text-sm text-amber-600 mt-2">Selecteer eerst een dienst of pakket</p>}
+              {!step1Valid && <p className="text-center text-sm text-amber-600 mt-2">Kies eerst een dienst</p>}
             </div>
           )}
 
@@ -357,9 +354,10 @@ const OffertePage = () => {
           {step === 3 && (
             <div>
               <h2 className="text-lg font-bold text-gray-800 mb-1">Uw project (optioneel)</h2>
-              <p className="text-sm text-gray-500 mb-3">Voeg ruimtes toe voor een prijsindicatie, of upload een plattegrond of foto. U kunt dit ook overslaan.</p>
-              <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 mb-5 text-sm text-amber-800">
-                💡 <strong>Prijsindicatie</strong> — Voeg hieronder uw ruimtes toe met het oppervlak (m²) om een schatting te zien op basis van €22,50/m².
+              <p className="text-sm text-gray-500 mb-3">Hoe meer wij weten, hoe scherper de offerte. U mag dit ook overslaan, dan meten wij het samen met u op.</p>
+              <div className="bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-3 mb-5 text-sm text-emerald-800">
+                <strong>Handig om te weten:</strong> geef per ruimte het aantal m² op, of upload een plattegrond of foto.
+                Wij rekenen de prijs voor u uit en sturen die in de offerte.
               </div>
 
               <div className="bg-white rounded-2xl shadow-sm p-6 space-y-5">
@@ -373,8 +371,8 @@ const OffertePage = () => {
                           <select value={calc.service} onChange={e => updateRoom(calc.id, 'service', e.target.value)}
                             className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:border-transparent">
                             <option value="">Kies</option>
-                            {formData.extraServices.filter(s => ['renovlies-allround','glasweefsel-allround'].includes(s)).map(s => (
-                              <option key={s} value={s}>{packageNames[s]?.split(' (')[0]}</option>
+                            {formData.extraServices.map(s => (
+                              <option key={s} value={s}>{allNames[s] || s}</option>
                             ))}
                           </select>
                         </div>
@@ -398,19 +396,10 @@ const OffertePage = () => {
                   </div>
                 )}
 
-                {formData.extraServices.some(s => ['renovlies-allround','glasweefsel-allround'].includes(s)) && (
-                  <button type="button" onClick={addRoom}
-                    className="w-full flex items-center justify-center gap-2 py-2.5 border-2 border-dashed border-emerald-300 text-emerald-600 rounded-xl hover:bg-emerald-50 transition-colors text-sm font-medium">
-                    <Plus className="w-4 h-4" /> Ruimte toevoegen
-                  </button>
-                )}
-
-                {estimate() > 0 && (
-                  <div className="bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-3 flex justify-between items-center">
-                    <span className="text-sm font-medium text-gray-700">Geschatte prijs <span className="text-xs text-gray-400 font-normal">excl. BTW</span></span>
-                    <span className="text-xl font-bold text-emerald-700">€{estimate().toFixed(2).replace('.', ',')}</span>
-                  </div>
-                )}
+                <button type="button" onClick={addRoom}
+                  className="w-full flex items-center justify-center gap-2 py-2.5 border-2 border-dashed border-emerald-300 text-emerald-600 rounded-xl hover:bg-emerald-50 transition-colors text-sm font-medium">
+                  <Plus className="w-4 h-4" /> Ruimte toevoegen
+                </button>
 
                 {/* Divider */}
                 <div className="flex items-center gap-3">
@@ -489,7 +478,6 @@ const OffertePage = () => {
                       ? formData.areaCalculations.map((c, i) => <p key={i} className="text-sm text-gray-700">{c.roomName || 'Ruimte'}: {c.area} m²</p>)
                       : <p className="text-sm text-gray-400">{formData.floorPlan ? `Plattegrond: ${formData.floorPlan.name}` : 'Geen oppervlakte opgegeven'}</p>}
                     {formData.comments && <p className="text-sm text-gray-500 mt-1 italic">"{formData.comments}"</p>}
-                    {estimate() > 0 && <p className="text-sm font-bold text-emerald-700 mt-1">Schatting: €{estimate().toFixed(2).replace('.', ',')}</p>}
                   </div>
                   <button onClick={() => goTo(3)} className="text-xs text-emerald-600 underline flex-shrink-0 ml-4">Wijzigen</button>
                 </div>
