@@ -29,9 +29,9 @@ const services = [
     img: 'https://imgur.com/7ZXYxvt.jpg',
   },
   {
-    name: 'Glasweefsel',
-    href: '/diensten/glasweefsel-specialist',
-    img: 'https://imgur.com/m7wjcxN.jpg',
+    name: 'Schilderwerk binnen en buiten',
+    href: '/diensten/binnen-schilderwerk',
+    img: 'https://imgur.com/iW8Qv5n.jpg',
   },
 ];
 

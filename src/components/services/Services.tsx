@@ -28,6 +28,12 @@ const Services = () => {
       link: "/diensten/glasweefsel"
     },
     {
+      title: "Renovlies Nieuwbouw",
+      description: "Renovlies aanbrengen én dekkend verven in uw eigen kleur. Het complete pakket voor nieuwbouwwoningen, in één keer geregeld.",
+      imageSrc: "https://imgur.com/AWqZ5Gv.jpg",
+      link: "/diensten/renovlies-specialist"
+    },
+    {
       title: "Behangploeg",
       description: "Bent u op zoek naar een behangploeg? Onze behangploeg kan tot 500m2 per dag behangen (renovlies).",
       imageSrc: "https://imgur.com/aEMX98E.jpg",
@@ -78,7 +84,7 @@ const Services = () => {
           </FadeInSection>
 
           {/* Desktop Grid */}
-          <div className="hidden md:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+          <div className="hidden md:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-8 xl:gap-5">
             {wallpaperServices.map((service, index) => (
               <FadeInSection key={`wallpaper-${index}`} delay={index * 100}>
                 <ServiceCard
