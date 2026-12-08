@@ -105,12 +105,12 @@ ${formData.message || 'Geen bericht'}
                   <div>
                     <p className="text-sm text-gray-500">Adres</p>
                     <a
-                      href="https://maps.google.com/?q=Drienerstraat+77,+7551+HL+Hengelo"
+                      href="https://maps.google.com/?q=Van+Neurenburgpad+27N,+3311+DN+Dordrecht"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-gray-800 hover:text-emerald-600 transition-colors"
                     >
-                      Drienerstraat 77<br />7551 HL Hengelo
+                      Van Neurenburgpad 27N<br />3311 DN Dordrecht
                     </a>
                   </div>
                 </div>
@@ -129,7 +129,7 @@ ${formData.message || 'Geen bericht'}
                   <p>KVK-nummer: 56495978</p>
                   <p>Eenmanszaak</p>
                   <p>Vestigingsnummer: 000026044196</p>
-                  <p>Drienerstraat 77, 7551 HL Hengelo</p>
+                  <p>Van Neurenburgpad 27N, 3311 DN Dordrecht</p>
                 </div>
               </div>
             </div>

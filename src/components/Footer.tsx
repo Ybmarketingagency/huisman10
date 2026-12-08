@@ -100,14 +100,14 @@ const Footer = () => {
               <li className="flex items-start">
                 <MapPin size={18} className="mr-3 text-emerald-500 mt-1" />
                 <a
-                  href="https://maps.google.com/?q=Drienerstraat+77,+7551+HL+Hengelo"
+                  href="https://maps.google.com/?q=Van+Neurenburgpad+27N,+3311+DN+Dordrecht"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-emerald-500 transition-colors"
                 >
                   <div>
-                    <p>Drienerstraat 77</p>
-                    <p>7551 HL - Hengelo</p>
+                    <p>Van Neurenburgpad 27N</p>
+                    <p>3311 DN - Dordrecht</p>
                     <p className="text-sm text-gray-400 mt-1">(Werkzaam door heel Nederland)</p>
                   </div>
                 </a>
