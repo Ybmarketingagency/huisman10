@@ -133,7 +133,7 @@ const Hero = () => {
           {/* Contact bar */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8">
             <a
-              href="tel:0786690154"
+              href="tel:0783690154"
               className="inline-flex items-center gap-2 text-white text-lg font-semibold opacity-90 hover:opacity-100 transition-opacity"
             >
               <Phone className="w-5 h-5" />

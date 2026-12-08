@@ -128,7 +128,7 @@ const AirlessSpuitenSpecialist = () => {
               <Link to="/offerte" className="bg-white text-emerald-700 hover:bg-gray-100 font-bold py-3 px-6 rounded-xl transition-colors text-center">
                 Offerte aanvragen
               </Link>
-              <a href="tel:0786690154" className="flex items-center gap-2 border-2 border-white text-white hover:bg-emerald-600 font-bold py-3 px-6 rounded-xl transition-colors">
+              <a href="tel:0783690154" className="flex items-center gap-2 border-2 border-white text-white hover:bg-emerald-600 font-bold py-3 px-6 rounded-xl transition-colors">
                 <Phone className="w-4 h-4" /> Bel ons
               </a>
             </div>
@@ -204,7 +204,7 @@ const AirlessSpuitenSpecialist = () => {
               <Link to="/offerte" className="inline-block bg-white text-emerald-700 hover:bg-gray-100 font-bold py-4 px-10 rounded-xl text-lg transition-colors duration-200 shadow-md">
                 Vraag direct een offerte
               </Link>
-              <a href="tel:0786690154" className="inline-flex items-center justify-center gap-2 border-2 border-white text-white hover:bg-emerald-600 font-bold py-4 px-8 rounded-xl text-lg transition-colors duration-200">
+              <a href="tel:0783690154" className="inline-flex items-center justify-center gap-2 border-2 border-white text-white hover:bg-emerald-600 font-bold py-4 px-8 rounded-xl text-lg transition-colors duration-200">
                 <Phone className="w-5 h-5" /> 078-3690154
               </a>
             </div>

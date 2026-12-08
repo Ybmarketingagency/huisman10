@@ -28,7 +28,7 @@ export default function FloatingContactWidget() {
       </a>
 
       <a
-        href="tel:078-3690154"
+        href="tel:0783690154"
         className="bg-emerald-700 hover:bg-emerald-800 text-white px-5 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center gap-3 group"
         aria-label="Bel ons"
       >

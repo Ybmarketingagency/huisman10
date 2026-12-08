@@ -185,7 +185,7 @@ const OffertePage = () => {
           <h2 className="text-2xl font-bold text-gray-900 mb-3">Aanvraag verstuurd!</h2>
           <p className="text-gray-600 mb-2">Bedankt, <strong>{formData.name}</strong>. We nemen binnen 24 uur contact met u op.</p>
           <p className="text-gray-500 text-sm mb-8">U ontvangt ook een bevestiging op <strong>{formData.email}</strong>.</p>
-          <a href="tel:0786690154" className="inline-flex items-center gap-2 bg-emerald-700 text-white font-bold py-3 px-7 rounded-xl">
+          <a href="tel:0783690154" className="inline-flex items-center gap-2 bg-emerald-700 text-white font-bold py-3 px-7 rounded-xl">
             <Phone className="w-4 h-4" /> Liever bellen? 078-3690154
           </a>
         </div>

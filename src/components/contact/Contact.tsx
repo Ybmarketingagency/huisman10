@@ -84,7 +84,7 @@ ${formData.message || 'Geen bericht'}
                   <Phone className="text-emerald-600 mr-4 flex-shrink-0" size={20} />
                   <div>
                     <p className="text-sm text-gray-500">Telefoon</p>
-                    <a href="tel:078-3690154" className="text-gray-800 hover:text-emerald-600 transition-colors">
+                    <a href="tel:0783690154" className="text-gray-800 hover:text-emerald-600 transition-colors">
                       078-3690154
                     </a>
                   </div>
