@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
+import RouteMeta from './components/RouteMeta';
 import Hero from './components/Hero';
 import ServiceTiles from './components/ServiceTiles';
 import NieuwbouwIntro from './components/NieuwbouwIntro';
@@ -71,6 +72,7 @@ function App() {
   return (
     <Router>
       <ScrollToTop />
+      <RouteMeta />
       <div className="font-sans antialiased overflow-x-hidden bg-stone-100">
         <Navbar />
         <Routes>
