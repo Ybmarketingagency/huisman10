@@ -1,4 +1,5 @@
 import { Phone } from 'lucide-react';
+import { whatsappUrl } from '../lib/contactLinks';
 
 const WhatsAppIcon = ({ size = 24 }: { size?: number }) => (
   <svg
@@ -17,7 +18,7 @@ export default function FloatingContactWidget() {
   return (
     <div className="fixed bottom-6 right-6 flex flex-col gap-3 z-50">
       <a
-        href="https://wa.me/31618876465?text=Hallo,%20ik%20wil%20graag%20een%20offerte%20aanvragen"
+        href={whatsappUrl('Hallo, ik wil graag een offerte aanvragen')}
         target="_blank"
         rel="noopener noreferrer"
         className="bg-[#25D366] hover:bg-[#20BA5A] text-white px-5 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center gap-3 group"

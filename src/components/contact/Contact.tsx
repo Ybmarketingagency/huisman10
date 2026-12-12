@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
-import { Phone, Mail, MapPin, Send } from 'lucide-react';
+import { Phone, Mail, MapPin, Send, Check, MessageCircle } from 'lucide-react';
 import SectionTitle from '../common/SectionTitle';
 import { sendLead } from '../../lib/sendLead';
+import { whatsappUrl } from '../../lib/contactLinks';
 
 const Contact = () => {
+  const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -52,7 +54,7 @@ ${formData.message || 'Geen bericht'}
         });
       }
 
-      alert('Bedankt voor uw bericht! We nemen zo snel mogelijk contact met u op.');
+      setSubmitted(true);
       setFormData({
         name: '',
         email: '',
@@ -136,6 +138,21 @@ ${formData.message || 'Geen bericht'}
           </div>
           
           <div className="lg:col-span-2">
+            {submitted ? (
+              <div role="status" className="bg-gray-200 rounded-lg shadow-md p-6 text-center">
+                <Check className="w-10 h-10 text-emerald-700 mx-auto mb-4" />
+                <h3 className="text-2xl font-bold text-gray-900 mb-3">Bericht verstuurd!</h3>
+                <p className="text-gray-700 mb-6">Bedankt voor uw bericht. We nemen zo snel mogelijk contact met u op.</p>
+                <div className="flex flex-col items-center gap-3">
+                  <a href="tel:0783690154" className="inline-flex items-center justify-center gap-2 bg-emerald-700 text-white font-bold py-3 px-7 rounded-xl">
+                    <Phone className="w-4 h-4" /> Liever bellen? 078-3690154
+                  </a>
+                  <a href={whatsappUrl('Hallo, ik heb zojuist contact opgenomen via de website.')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 bg-[#25D366] text-white font-bold py-3 px-7 rounded-xl">
+                    <MessageCircle className="w-4 h-4" /> Of neem contact op via WhatsApp
+                  </a>
+                </div>
+              </div>
+            ) : (
             <form onSubmit={handleSubmit} className="bg-gray-200 rounded-lg shadow-md p-6">
               <div className="grid grid-cols-1 gap-6">
                 <div>
@@ -236,6 +253,7 @@ ${formData.message || 'Geen bericht'}
                 </p>
               </div>
             </form>
+            )}
           </div>
         </div>
       </div>

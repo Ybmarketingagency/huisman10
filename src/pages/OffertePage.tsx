@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { sendLead } from '../lib/sendLead';
-import { Plus, Trash2, ChevronRight, ChevronLeft, Check, Phone, Clock, FileText, ShieldCheck } from 'lucide-react';
+import { whatsappUrl } from '../lib/contactLinks';
+import { Plus, Trash2, ChevronRight, ChevronLeft, Check, Phone, Clock, FileText, ShieldCheck, MessageCircle } from 'lucide-react';
 
 interface AreaCalculation {
   id: number;
@@ -31,7 +32,7 @@ const SERVICES = [
   { value: 'zolderkappen-spuiten', label: 'Zolderkappen spuiten (strak en naadloos afgewerkt)', img: '/images/zolderkap-spuiten.webp' },
   { value: 'behanger-inhuren', label: 'Behanger inhuren', img: 'https://imgur.com/WDPnN4C.jpg' },
   { value: 'schilder-inhuren', label: 'Schilder inhuren', img: 'https://imgur.com/USExe76.jpg' },
-  { value: 'stukadoor-inhuren', label: 'Stucadoor inhuren', img: 'https://imgur.com/7ZXYxvt.jpg' },
+  { value: 'stukadoor-inhuren', label: 'Stukadoor inhuren', img: 'https://imgur.com/7ZXYxvt.jpg' },
   { value: 'plafonds-egaliseren', label: 'Plafonds egaliseren en strak afwerken', img: 'https://imgur.com/wsXSvJl.jpg' },
   { value: 'microcement', label: 'Microcement', img: 'https://imgur.com/dfJHDcJ.jpg' },
 ];
@@ -134,10 +135,10 @@ const OffertePage = () => {
     const imageUrl = formData.floorPlan ? await uploadToImgur(formData.floorPlan) : null;
     const servicesText = formData.extraServices.map(s => allNames[s] || s).join(', ') || 'Geen';
     const areasText = formData.areaCalculations.length
-      ? formData.areaCalculations.map((c, i) => `${i + 1}. ${c.roomName || 'Ruimte'} - ${c.area} m² (${allNames[c.service] || c.service})`).join('\n')
+      ? formData.areaCalculations.map((c, i) => `${i + 1}. ${c.roomName || 'Ruimte'} - ${c.area} m² wandoppervlak (${allNames[c.service] || c.service})`).join('\n')
       : 'Niet opgegeven';
 
-    const msg = `Nieuwe offerte aanvraag\n\nGEKOZEN DIENSTEN:\n${servicesText}\n\nCONTACT:\nNaam: ${formData.name}\nE-mail: ${formData.email}\nTelefoon: ${formData.phone}\nAdres: ${formData.street} ${formData.houseNumber}, ${formData.postcode} ${formData.city}\n\nOPPERVLAKTE:\n${areasText}\n\nFOTO:\n${imageUrl || 'Geen'}\n\nOPMERKINGEN:\n${formData.comments || 'Geen'}`;
+    const msg = `Nieuwe offerte aanvraag\n\nGEKOZEN DIENSTEN:\n${servicesText}\n\nCONTACT:\nNaam: ${formData.name}\nE-mail: ${formData.email}\nTelefoon: ${formData.phone}\nAdres: ${formData.street} ${formData.houseNumber}, ${formData.postcode} ${formData.city}\n\nWANDOPPERVLAK (NIET VLOEROPPERVLAK):\n${areasText}\n\nFOTO:\n${imageUrl || 'Geen'}\n\nOPMERKINGEN:\n${formData.comments || 'Geen'}`;
 
     try {
       await sendLead('offerte', formData.email, msg);
@@ -185,9 +186,14 @@ const OffertePage = () => {
           <h2 className="text-2xl font-bold text-gray-900 mb-3">Aanvraag verstuurd!</h2>
           <p className="text-gray-600 mb-2">Bedankt, <strong>{formData.name}</strong>. We nemen binnen 24 uur contact met u op.</p>
           <p className="text-gray-500 text-sm mb-8">U ontvangt ook een bevestiging op <strong>{formData.email}</strong>.</p>
-          <a href="tel:0783690154" className="inline-flex items-center gap-2 bg-emerald-700 text-white font-bold py-3 px-7 rounded-xl">
-            <Phone className="w-4 h-4" /> Liever bellen? 078-3690154
-          </a>
+          <div className="flex flex-col items-center gap-3">
+            <a href="tel:0783690154" className="inline-flex items-center justify-center gap-2 bg-emerald-700 text-white font-bold py-3 px-7 rounded-xl">
+              <Phone className="w-4 h-4" /> Liever bellen? 078-3690154
+            </a>
+            <a href={whatsappUrl('Hallo, ik heb zojuist een offerte aangevraagd via de website.')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 bg-[#25D366] text-white font-bold py-3 px-7 rounded-xl">
+              <MessageCircle className="w-4 h-4" /> Of neem contact op via WhatsApp
+            </a>
+          </div>
         </div>
       </div>
     );
@@ -351,7 +357,7 @@ const OffertePage = () => {
               <h2 className="text-lg font-bold text-gray-800 mb-1">Uw project (optioneel)</h2>
               <p className="text-sm text-gray-500 mb-3">Hoe meer wij weten, hoe scherper de offerte. U mag dit ook overslaan, dan meten wij het samen met u op.</p>
               <div className="bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-3 mb-5 text-sm text-emerald-800">
-                <strong>Handig om te weten:</strong> geef per ruimte het aantal m² op, of upload een plattegrond of foto.
+                <strong>Handig om te weten:</strong> geef per ruimte de totale m² van de wanden op, niet de m² van de vloer. U kunt ook een plattegrond of foto uploaden.
                 Wij rekenen de prijs voor u uit en sturen die in de offerte.
               </div>
 
@@ -377,7 +383,7 @@ const OffertePage = () => {
                             placeholder="Woonkamer" className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500" />
                         </div>
                         <div className="col-span-3">
-                          <label className="block text-xs font-medium text-gray-500 mb-1">m²</label>
+                          <label className="block text-xs font-medium text-gray-500 mb-1">Wanden (m²)</label>
                           <input type="number" value={calc.area} onChange={e => updateRoom(calc.id, 'area', e.target.value)}
                             placeholder="25" min="0" className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500" />
                         </div>
@@ -470,7 +476,7 @@ const OffertePage = () => {
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-1">Project</p>
                     {formData.areaCalculations.length > 0
-                      ? formData.areaCalculations.map((c, i) => <p key={i} className="text-sm text-gray-700">{c.roomName || 'Ruimte'}: {c.area} m²</p>)
+                      ? formData.areaCalculations.map((c, i) => <p key={i} className="text-sm text-gray-700">{c.roomName || 'Ruimte'}: {c.area} m² wandoppervlak</p>)
                       : <p className="text-sm text-gray-400">{formData.floorPlan ? `Plattegrond: ${formData.floorPlan.name}` : 'Geen oppervlakte opgegeven'}</p>}
                     {formData.comments && <p className="text-sm text-gray-500 mt-1 italic">"{formData.comments}"</p>}
                   </div>

@@ -8,7 +8,7 @@ const faqs = [
     a: 'De prijs per m² hangt af van de staat van de muren, het type stucwerk en de oppervlakte. Wij werken met vaste, transparante prijzen. Vraag een gratis offerte aan voor een exacte prijs op maat — zonder verborgen kosten.'
   },
   {
-    q: 'Hoe lang duurt het voordat ik mijn kamer kan gebruiken na het stucken?',
+    q: 'Hoe lang duurt het voordat ik mijn kamer kan gebruiken na het stucen?',
     a: 'Stucwerk heeft doorgaans 24 tot 48 uur droogtijd nodig voordat het geschilderd kan worden. Wij geven altijd een realistische planning en informeren u over de exacte doorlooptijd voor uw project.'
   },
   {
@@ -156,7 +156,7 @@ const Stukadoor = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {[
                 { name: 'Bouwbedrijf van Dijk', text: 'Al jaren onze vaste stukadoor voor nieuwbouwprojecten. Altijd strak, op tijd en zonder gedoe. Echte vakmannen.', score: 5 },
-                { name: 'Familie Willems', text: 'Onze renovatie had scheuren en oneffenheden. Na het stucken ziet alles er als nieuw uit. Top kwaliteit!', score: 5 },
+                { name: 'Familie Willems', text: 'Onze renovatie had scheuren en oneffenheden. Na het stucen ziet alles er als nieuw uit. Top kwaliteit!', score: 5 },
                 { name: 'A. Kuijpers', text: 'Nette jongens, goed werk en keurig schoongemaakt achtergelaten. Geen aanbetaling nodig — betaalt als je tevreden bent.', score: 5 },
               ].map(({ name, text, score }) => (
                 <div key={name} className="bg-white rounded-xl p-5 shadow-sm">

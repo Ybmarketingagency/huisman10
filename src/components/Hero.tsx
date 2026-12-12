@@ -12,7 +12,7 @@ const flyers = [
     steps: [
       { icon: Hammer, text: 'Wanden schuren en repareren' },
       { icon: Layers, text: 'Renovlies aanbrengen' },
-      { icon: PaintRoller, text: '2x sauzen in de gewenste kleur' },
+      { icon: PaintRoller, text: 'Dekkend sauzen in de gewenste kleur' },
     ],
     badge: 'Naadloos afgekit · Strak afgewerkt',
     link: '/nieuwbouw',
